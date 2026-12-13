@@ -1,13 +1,22 @@
-# StylMe
+# StylMe | AI Fashion Concierge
 
-**StylMe is a Personal Fashion Concierge for Bharat.** It combines a shopper’s saved preferences with the current occasion, mood, budget, location and delivery need, then uses permissioned commerce tools to rank real, sellable fashion.
+StylMe is a full-stack AI fashion concierge that combines catalogue-grounded product recommendations with real-time voice shopping, specialist agent routing and consent-aware checkout recovery.
 
-Built by **Team Arisyn** for Myntra WeForShe HackerRamp 2026.
+**Live MVP:** [stylme-swoopstyl.vercel.app](https://stylme-swoopstyl.vercel.app)
 
-- Team Leader: Avni Singhal
-- Team Member: Hanee Joshi
-- Selected theme: **The Bharat Opportunity**
-- Live MVP: <https://stylme-swoopstyl.vercel.app>
+**Built by Team Arisyn for Myntra WeForShe HackerRamp 2026** (The Bharat Opportunity).
+
+Team Lead: Avni Singhal · Team Member: Hanee Joshi
+
+## Project highlights
+
+- **Personalized recommendations:** Hybrid search, taxonomy graph expansion and structured commerce filters grounded in real catalogue, inventory and delivery data.
+- **Real-time voice AI:** LiveKit Agents streams speech through STT, LLM reasoning and TTS, with Twilio SIP for inbound and outbound calls.
+- **Multi-agent orchestration:** Go control plane manages validated agent graphs, specialist routing and permissioned commerce tools.
+- **Human-in-the-loop:** LiveKit warm transfer connects shoppers to human support when required.
+- **Checkout recovery:** Consent-aware outbound workflows with scheduling, concurrency limits and captured outcomes.
+
+[Architecture](SYSTEM_DESIGN.md) · [Voice runtime](Livekit-Agent/README.md) · [Setup](SETUP.md) · [Data pipeline](DATA.md)
 
 ## The problem
 
@@ -178,7 +187,6 @@ More detail: [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md)
 ├── Livekit-Agent/  Real-time voice worker
 ├── data/           Catalogue, migration and index tooling
 ├── scripts/        Root setup, dev, test and packaging commands
-├── presentation/   HackerRamp deck, screenshots, scripts and assets
 ├── SETUP.md        Full local and production handoff
 └── SYSTEM_DESIGN.md
 ```
@@ -194,6 +202,15 @@ More detail: [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md)
 - Optional voice stack: LiveKit Cloud, LiveKit CLI and Twilio SIP
 
 ## Quick start
+
+Clone the public project (all application components, including the LiveKit agent, are regular directories):
+
+```bash
+git clone https://github.com/avnisinghal001/Stylme.git
+cd Stylme
+```
+
+Configure your own credentials and development database using [SETUP.md](SETUP.md) before initializing services.
 
 ```bash
 cp .env.example .env
@@ -314,23 +331,6 @@ MongoDB Atlas provides durable state. LiveKit Cloud and Twilio provide real-time
 
 Set server secrets in each provider’s environment settings. Do not rely on a local `.env` being uploaded.
 
-## Presentation and demo
-
-The HackerRamp pack is under:
-
-[presentation/hackerramp-submission](presentation/hackerramp-submission)
-
-It contains:
-
-- a 10-slide PPTX and matching PDF;
-- a five-minute pitch script;
-- a four-minute MVP walkthrough;
-- feature/theme mapping;
-- research sources;
-- selected screenshots and generated roadmap art.
-
-Before submission, replace `InstituteName` in the deck and PDF filenames with the registered institute name.
-
 ## Safety and privacy
 
 - Optional measurement data requires explicit consent.
@@ -343,6 +343,6 @@ Before submission, replace `InstituteName` in the deck and PDF filenames with th
 
 ## Licence and third-party services
 
-This repository is private and currently marked `UNLICENSED`.
+The application workspace is marked `UNLICENSED`. Public visibility does not grant an open-source license. Third-party components retain their applicable licenses, including [the LiveKit worker license](Livekit-Agent/LICENSE).
 
 Third-party services include OpenAI, Deepgram, Sarvam, LiveKit, Twilio, MongoDB Atlas and Vercel. Review each provider’s terms, data handling and licensing before production use.

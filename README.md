@@ -2,7 +2,7 @@
 
 StylMe is a full-stack AI fashion concierge that combines catalogue-grounded product recommendations with real-time voice shopping, specialist agent routing and consent-aware checkout recovery.
 
-**Live MVP:** [stylme-swoopstyl.vercel.app](https://stylme-swoopstyl.vercel.app)
+**Live MVP:** [fitstylme.vercel.app](https://fitstylme.vercel.app)
 
 **Built by Team Arisyn for Myntra WeForShe HackerRamp 2026** (The Bharat Opportunity).
 
